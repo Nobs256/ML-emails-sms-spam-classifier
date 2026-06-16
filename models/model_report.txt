@@ -1,0 +1,10 @@
+Model Evaluation Report
+==============================
+              precision    recall  f1-score   support
+
+         ham       0.99      1.00      0.99      4260
+        spam       1.00      0.99      0.99      3584
+
+    accuracy                           0.99      7844
+   macro avg       0.99      0.99      0.99      7844
+weighted avg       0.99      0.99      0.99      7844

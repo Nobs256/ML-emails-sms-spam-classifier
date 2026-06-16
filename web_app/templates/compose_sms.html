@@ -1,0 +1,24 @@
+<div class="modal fade" id="composeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+            <div class="modal-header bg-primary text-white py-2">
+                <h6 class="modal-title">New message</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <form action="{{ url_for('send_sms') }}" method="POST">
+                    <div class="border-bottom px-3 py-2">
+                        <label class="small text-muted d-block">To</label>
+                        <input type="text" name="recipient" class="form-control border-0 shadow-none p-0" placeholder="Phone number" required>
+                    </div>
+                    <div class="px-3 py-3">
+                        <textarea name="body" class="form-control border-0 shadow-none p-0" rows="5" style="resize: none;" placeholder="Text message" required></textarea>
+                    </div>
+                    <div class="modal-footer justify-content-end border-0 px-3 pb-3">
+                        <button type="submit" class="btn btn-primary px-4 rounded-pill">Send</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

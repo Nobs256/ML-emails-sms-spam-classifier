@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Platform - ML Testbed</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f6f8fc; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .selection-card { 
+            background: white; border-radius: 24px; padding: 40px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 100%; max-width: 600px; text-align: center;
+        }
+        .platform-btn {
+            border: 2px solid #e0e0e0; border-radius: 16px; padding: 30px;
+            transition: all 0.2s; cursor: pointer; text-decoration: none; color: inherit;
+            display: block; height: 100%;
+        }
+        .platform-btn:hover { border-color: #0b57d0; background-color: #f8fbff; transform: translateY(-5px); }
+        .platform-icon { font-size: 3rem; margin-bottom: 15px; }
+        .gmail-color { color: #ea4335; }
+        .messages-color { color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <div class="selection-card">
+        <h2 class="mb-2 fw-normal">Choose your testing platform</h2>
+        <p class="text-muted mb-5">Select which medium you want to test for spam</p>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <a href="{{ url_for('set_platform', platform='gmail') }}" class="platform-btn">
+                    <i class="bi bi-envelope-fill platform-icon gmail-color"></i>
+                    <h4 class="fw-bold">Gmail</h4>
+                    <p class="small text-muted mb-0">Test email spam detection models</p>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="{{ url_for('set_platform', platform='messages') }}" class="platform-btn">
+                    <i class="bi bi-chat-dots-fill platform-icon messages-color"></i>
+                    <h4 class="fw-bold">Messages</h4>
+                    <p class="small text-muted mb-0">Test SMS spam detection models</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

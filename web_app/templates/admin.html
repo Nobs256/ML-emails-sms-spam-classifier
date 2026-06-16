@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1">Cross-Platform Model Performance</h4>
+            <p class="text-muted mb-0">Real-time evaluation of spam detection across Email and SMS.</p>
+        </div>
+        <div class="badge bg-primary-subtle text-primary p-2 border border-primary-subtle">
+            Current Mode: {{ current_platform | capitalize }}
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Email Stats -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px;">
+                <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex align-items-center">
+                    <i class="bi bi-envelope-fill text-danger me-2 fs-5"></i>
+                    <h5 class="mb-0">Gmail Metrics</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <h3 class="mb-0">{{ email_stats.total }}</h3>
+                                <small class="text-muted">Total Scanned</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-primary-subtle text-primary rounded-3">
+                                <h3 class="mb-0">{{ "%.1f"|format(email_stats.accuracy) }}%</h3>
+                                <small>Accuracy</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3">
+                                <h4 class="mb-0 text-danger">{{ email_stats.fps }}</h4>
+                                <small class="text-muted">False Positives</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3">
+                                <h4 class="mb-0 text-warning">{{ email_stats.fns }}</h4>
+                                <small class="text-muted">False Negatives</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMS Stats -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100" style="border-radius: 16px;">
+                <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex align-items-center">
+                    <i class="bi bi-chat-dots-fill text-primary me-2 fs-5"></i>
+                    <h5 class="mb-0">Messages Metrics</h5>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3 text-center">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-3">
+                                <h3 class="mb-0">{{ sms_stats.total }}</h3>
+                                <small class="text-muted">Total Scanned</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-primary-subtle text-primary rounded-3">
+                                <h3 class="mb-0">{{ "%.1f"|format(sms_stats.accuracy) }}%</h3>
+                                <small>Accuracy</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3">
+                                <h4 class="mb-0 text-danger">{{ sms_stats.fps }}</h4>
+                                <small class="text-muted">False Positives</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 border rounded-3">
+                                <h4 class="mb-0 text-warning">{{ sms_stats.fns }}</h4>
+                                <small class="text-muted">False Negatives</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 p-4 bg-light" style="border-radius: 12px;">
+        <h6><i class="bi bi-info-circle me-2"></i> Engineering Note</h6>
+        <p class="mb-0 small">High False Positives indicate the model is over-fitted to aggressive marketing keywords. High False Negatives suggest the model is missing new spam patterns. Use the <code>is_manually_flagged</code> rows in the database to extract data for the next retraining session.</p>
+    </div>
+</div>
+{% endblock %}

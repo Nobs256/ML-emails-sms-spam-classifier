@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="p-4">
+    <div class="d-flex align-items-center mb-4">
+        <button class="btn btn-light rounded-circle me-3" onclick="history.back()"><i class="bi bi-arrow-left"></i></button>
+        <button class="btn btn-light rounded-circle me-2"><i class="bi bi-archive"></i></button>
+        
+        {% if email.folder != 'spam' %}
+        <a href="{{ url_for('move_to_folder', email_id=email.id, folder='spam') }}" class="btn btn-light rounded-circle me-2" title="Report Spam"><i class="bi bi-exclamation-octagon"></i></a>
+        {% else %}
+        <a href="{{ url_for('move_to_folder', email_id=email.id, folder='inbox') }}" class="btn btn-light rounded-circle me-2" title="Not Spam"><i class="bi bi-check-circle"></i></a>
+        {% endif %}
+
+        <a href="{{ url_for('move_to_folder', email_id=email.id, folder='trash') }}" class="btn btn-light rounded-circle me-2" title="Delete"><i class="bi bi-trash"></i></a>
+    </div>
+
+    <h3>{{ email.subject }}</h3>
+    
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <div class="d-flex align-items-center">
+            <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                {{ email.sender_address[0] | upper }}
+            </div>
+            <div>
+                <span class="fw-bold">{{ email.sender_address }}</span>
+                <div class="text-muted small">to me</div>
+            </div>
+        </div>
+        <div class="text-muted small">
+            {{ email.timestamp.strftime('%b %d, %Y, %H:%M') }}
+        </div>
+    </div>
+
+    <div class="email-body mb-5" style="white-space: pre-wrap;">{{ email.body }}</div>
+
+    <hr>
+
+    <!-- AI Prediction Insights -->
+    <div class="card bg-light border-0" style="border-radius: 12px;">
+        <div class="card-body">
+            <h6 class="card-title d-flex align-items-center">
+                <i class="bi bi-robot me-2"></i> AI Spam Analysis
+            </h6>
+            <div class="mt-3">
+                <label class="small text-muted">Spam Probability</label>
+                <div class="progress mt-1" style="height: 10px;">
+                    <div class="progress-bar {% if email.spam_score > 0.5 %}bg-danger{% else %}bg-success{% endif %}" 
+                         role="progressbar" style="width: {{ email.spam_score * 100 }}%"></div>
+                </div>
+                <p class="small mt-2 mb-0">Model Confidence: <strong>{{ "%.2f"|format(email.spam_score * 100) }}%</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

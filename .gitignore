@@ -1,0 +1,20 @@
+# Secrets & credentials
+credentials/credentials.json
+credentials/token.json
+.env
+
+# Model artifacts (regeneratable)
+models/*.pkl
+
+# Raw data
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+*.egg-info/
+
+# Notebooks
+.ipynb_checkpoints/

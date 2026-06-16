@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Clone - Testbed</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg py-2">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center" style="width: 250px;">
+                <button class="btn btn-light rounded-circle me-2"><i class="bi bi-list"></i></button>
+                {% if platform == 'gmail' %}
+                <img src="https://ssl.gstatic.com/ui/v1/icons/mail/rfr/logo_gmail_lockup_default_1x_r5.png" alt="Gmail" height="24">
+                {% else %}
+                <span class="fs-5 fw-bold text-primary"><i class="bi bi-chat-dots-fill me-2"></i>Messages</span>
+                {% endif %}
+            </div>
+            
+            <div class="flex-grow-1 max-width-720">
+                <div class="input-group search-bar p-1" style="max-width: 720px;">
+                    <span class="input-group-text border-0 bg-transparent"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control border-0 bg-transparent" placeholder="Search {{ 'mail' if platform == 'gmail' else 'messages' }}" value="{{ search_query or '' }}">
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-end" style="width: 250px;">
+                <i class="bi bi-question-circle fs-5 mx-2"></i>
+                <i class="bi bi-gear fs-5 mx-2"></i>
+                {% if current_user.is_authenticated %}
+                <div class="dropdown mx-1">
+                    <button class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="width: 32px; height: 32px;" title="Switch Platform">
+                        <i class="bi bi-grid-3x3-gap fs-5"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-2" style="border-radius: 16px; min-width: 200px; margin-top: 10px;">
+                        <li><h6 class="dropdown-header text-uppercase small fw-bold">Switch Platform</h6></li>
+                        <li>
+                            <a class="dropdown-item rounded-3 d-flex align-items-center py-2 {{ 'active' if platform == 'gmail' }}" href="{{ url_for('set_platform', platform='gmail') }}">
+                                <i class="bi bi-envelope-fill text-danger me-3 fs-5"></i> Gmail Clone
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item rounded-3 d-flex align-items-center py-2 {{ 'active' if platform == 'messages' }}" href="{{ url_for('set_platform', platform='messages') }}">
+                                <i class="bi bi-chat-dots-fill text-primary me-3 fs-5"></i> Messages Clone
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <a href="{{ url_for('logout') }}" class="ms-2" title="Sign out">
+                    <i class="bi bi-box-arrow-right fs-4 text-danger"></i>
+                </a>
+                {% endif %}
+                <div class="ms-3 rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                    {{ current_user.username[0] | upper if current_user.is_authenticated else '?' }}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 p-0">
+                <div class="px-3 mb-4 mt-2">
+                    <button class="btn btn-compose d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#composeModal">
+                        <i class="bi bi-pencil fs-4 me-3"></i> {{ 'Compose' if platform == 'gmail' else 'Start chat' }}
+                    </button>
+                </div>
+                
+                <div class="nav flex-column nav-pills">
+                    <a class="nav-link {{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}">
+                        <i class="bi bi-inbox me-3"></i> <span>Inbox</span>
+                        <span id="count-inbox" class="badge rounded-pill bg-light text-dark float-end" style="display: {{ 'inline-block' if counts.inbox > 0 else 'none' }};">{{ counts.inbox }}</span>
+                    </a>
+                    <a class="nav-link" href="#"><i class="bi bi-star me-3"></i> Starred</a>
+                    <a class="nav-link" href="#"><i class="bi bi-clock me-3"></i> Snoozed</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'sent_messages' }}" href="{{ url_for('sent_messages') }}">
+                        <i class="bi bi-send me-3"></i> Sent
+                    </a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'spam_folder' }}" href="{{ url_for('spam_folder') }}">
+                        <i class="bi bi-exclamation-octagon me-3"></i> <span>Spam</span>
+                        <span id="count-spam" class="badge rounded-pill bg-danger float-end text-white" style="display: {{ 'inline-block' if counts.spam > 0 else 'none' }};">{{ counts.spam }}</span>
+                    </a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'trash_folder' }}" href="{{ url_for('trash_folder') }}">
+                        <i class="bi bi-trash me-3"></i> <span>Trash</span>
+                        <span id="count-trash" class="badge rounded-pill bg-light text-dark float-end" style="display: {{ 'inline-block' if counts.trash > 0 else 'none' }};">{{ counts.trash }}</span>
+                    </a>
+                    <hr>
+                    <p class="px-4 text-muted small fw-bold text-uppercase mb-1">Testing</p>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'admin_metrics' }}" href="{{ url_for('admin_metrics') }}">
+                        <i class="bi bi-graph-up-arrow me-3"></i> Model Metrics
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="col-md-10 p-0">
+                <div class="main-content shadow-sm">
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compose Modal placeholder -->
+    {% if platform == 'gmail' %}
+    {% include 'compose.html' ignore missing %}
+    {% else %}
+    {% include 'compose_sms.html' ignore missing %}
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <script>
+        function updateSidebarCounts() {
+            fetch('/api/counts')
+                .then(response => response.json())
+                .then(data => {
+                    updateBadge('count-inbox', data.inbox);
+                    updateBadge('count-spam', data.spam);
+                    updateBadge('count-trash', data.trash);
+                })
+                .catch(error => console.error('Error fetching counts:', error));
+        }
+
+        function updateBadge(id, count) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.innerText = count;
+                el.style.display = count > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        // Check for updates every 30 seconds
+        setInterval(updateSidebarCounts, 30000);
+    </script>
+</body>
+</html>

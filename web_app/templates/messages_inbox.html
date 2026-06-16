@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex flex-column h-100">
+    <div class="p-2 d-flex align-items-center border-bottom bg-white">
+        <div class="form-check ms-2 me-4">
+            <input class="form-check-input" type="checkbox" id="selectAll">
+        </div>
+        <button class="btn btn-light btn-sm mx-1"><i class="bi bi-arrow-clockwise"></i></button>
+        <button class="btn btn-light btn-sm mx-1"><i class="bi bi-three-dots-vertical"></i></button>
+    </div>
+
+    <div class="flex-grow-1 overflow-auto">
+        {% for msg in emails %}
+        <div class="email-row d-flex align-items-center p-3 border-bottom {{ 'unread' if not msg.is_read }}" onclick="location.href='/view/{{ msg.id }}'">
+            <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                <i class="bi bi-person"></i>
+            </div>
+            <div style="width: 180px;" class="text-truncate fw-bold me-3">{{ msg.sender_number }}</div>
+            <div class="flex-grow-1 text-truncate me-3">
+                {% if msg.spam_score > 0.5 %}
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle me-2">Spam {{ "%.0f"|format(msg.spam_score * 100) }}%</span>
+                {% endif %}
+                <span class="text-muted">{{ msg.body[:120] }}...</span>
+            </div>
+            <div class="ms-auto text-muted small">{{ msg.timestamp.strftime('%H:%M') }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

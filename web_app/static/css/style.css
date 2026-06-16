@@ -1,0 +1,94 @@
+/* Gmail Clone Custom Styles */
+:root {
+    --google-blue: #0b57d0;
+    --google-bg: #f6f8fc;
+    --sidebar-active: #d3e3fd;
+    --text-dark: #1f1f1f;
+    --text-muted: #5e5e5e;
+}
+
+body {
+    background-color: var(--google-bg);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-dark);
+    overflow: hidden; /* Main app feel */
+}
+
+/* Sidebar Pill Layout */
+.nav-pills .nav-link {
+    border-radius: 0 24px 24px 0;
+    color: var(--text-dark);
+    padding: 8px 24px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--sidebar-active) !important;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background-color: #e9eef6;
+}
+
+/* Compose Button */
+.btn-compose {
+    background-color: #c2e7ff;
+    color: #001d35;
+    padding: 16px 24px;
+    border-radius: 16px;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s;
+}
+
+.btn-compose:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    background-color: #b3d7ef;
+}
+
+/* Main Content Container */
+.main-content {
+    background-color: white;
+    border-radius: 16px;
+    height: calc(100vh - 80px);
+    margin-right: 16px;
+    overflow-y: auto;
+}
+
+/* Email List Rows */
+.email-row {
+    border-bottom: 1px solid #f1f3f4;
+    cursor: pointer;
+    transition: box-shadow 0.1s;
+    font-size: 0.9rem;
+    background-color: #fff;
+}
+
+.email-row:hover {
+    box-shadow: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+    z-index: 1;
+}
+
+.email-row.unread {
+    font-weight: bold;
+    background-color: #f8f9fa;
+}
+
+/* ML Spam Badge */
+.spam-badge {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #fce8e6;
+    color: #d93025;
+    border: 1px solid #fce8e6;
+}
+
+.search-bar {
+    background-color: #eaf1fb;
+    border: none;
+    border-radius: 24px;
+}

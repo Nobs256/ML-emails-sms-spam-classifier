@@ -1,0 +1,27 @@
+<div class="modal fade" id="composeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+            <div class="modal-header bg-light py-2">
+                <h6 class="modal-title">New Message</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <form action="{{ url_for('send_email') }}" method="POST" id="composeForm">
+                    <div class="border-bottom px-3 py-1">
+                        <input type="email" name="recipient" class="form-control border-0 shadow-none" placeholder="Recipients" required>
+                    </div>
+                    <div class="border-bottom px-3 py-1">
+                        <input type="text" name="subject" class="form-control border-0 shadow-none" placeholder="Subject" required>
+                    </div>
+                    <div class="px-3 py-2">
+                        <textarea name="body" class="form-control border-0 shadow-none" rows="12" style="resize: none;" required></textarea>
+                    </div>
+                    <div class="modal-footer justify-content-start border-0 px-3 pb-3">
+                        <button type="submit" class="btn btn-primary px-4 rounded-pill">Send</button>
+                        <button type="button" class="btn btn-light rounded-circle mx-2"><i class="bi bi-trash"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

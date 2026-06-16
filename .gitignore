@@ -5,6 +5,7 @@ credentials/token.json
 
 # Model artifacts (regeneratable)
 models/*.pkl
+instance/testbed.db
 
 # Raw data
 data/raw/
